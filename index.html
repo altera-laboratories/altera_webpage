@@ -1804,6 +1804,24 @@ code,.mono{ font-family:var(--font-mono); font-size:0.8125rem; }
     }
     .v2-product .vp-wrap { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
 
+    .faculty-feature {
+      display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center;
+      gap:clamp(24px,3vw,48px); padding:clamp(24px,4vw,56px); margin-bottom:24px;
+      border:1px solid var(--surface-border); border-radius:var(--radius-lg);
+      background:var(--paper-50); scroll-margin-top:100px;
+    }
+    .faculty-feature h3 {font-family:var(--font-display, Georgia), serif; font-size:clamp(32px,3.5vw,52px); line-height:1.08; margin:12px 0;}
+    .faculty-feature p {line-height:1.55; margin:0; max-width:48ch;}
+    .faculty-feature .btn {margin:22px 0 12px; display:inline-flex;}
+    .faculty-feature .faculty-letter {display:block; width:fit-content; margin-top:8px; font-size:.92rem; line-height:1.5; color:var(--ink-600); text-decoration:none;}
+    .faculty-feature .faculty-letter:hover, .faculty-feature .faculty-letter:focus-visible {text-decoration:underline; text-underline-offset:3px;}
+    .faculty-feature figure {min-width:0; margin:0;}
+    .faculty-feature img {display:block; width:100%; height:auto; border-radius:10px;}
+    .faculty-feature figcaption {margin-top:10px; color:var(--ink-600); font-size:.875rem; line-height:1.45;}
+    .v2-product .vp-grid > .vp-card {grid-column:span 6; align-self:stretch;}
+    @media(max-width:980px){.v2-product .vp-grid > .vp-card {grid-column:1 / -1;}}
+    @media(max-width:760px){.faculty-feature {grid-template-columns:minmax(0,1fr); scroll-margin-top:78px;}}
+
     /* ---- intro ---- */
     .v2-product .vp-intro { text-align: left; max-width: 44rem; margin: 0 0 3.2rem; }
     .v2-product .vp-intro .eyebrow { margin-bottom: 1.1rem; }
@@ -2090,6 +2108,23 @@ code,.mono{ font-family:var(--font-mono); font-size:0.8125rem; }
       <p class="vp-sub">Five layers that turn passive AI into a system that teaches.</p>
     </div>
 
+    <article id="what-to-reteach" class="faculty-feature" aria-labelledby="faculty-title">
+      <div>
+        <p class="vp-card-eyebrow">For instructors</p>
+        <h3 id="faculty-title">What should I reteach?</h3>
+        <p>Open the class overview in your instructor dashboard. The AI class digest summarizes where students are doing well and which topics to revisit, based on their practice in Altera.</p>
+        <a class="btn btn-primary" href="mailto:akira@altera-labs.com?subject=Canvas%20course%20pilot%20inquiry&amp;body=Course%20and%20institution%3A%20%0AWhat%20would%20you%20like%20to%20learn%20in%20a%20pilot%3F%20%0AHow%20did%20you%20first%20hear%20about%20Altera%3F%20If%20an%20AI%20assistant%2C%20which%20one%3F%20A%20link%20is%20optional.%0A">Ask about a course pilot</a>
+        <a class="faculty-letter" href="/public/documents/altera-labs-recommendation-letter.pdf">Endorsement from Professor Marshall-Stevens <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <picture>
+          <source media="(max-width: 600px)" srcset="public/images/digest-360.png">
+          <img src="public/images/digest-690.png" alt="AI class digest showing the chain rule as a strength and setting up related-rates equations as a focus area.">
+        </picture>
+        <figcaption>Instructor dashboard · Class overview with sample Calculus I data</figcaption>
+      </figure>
+    </article>
+
     <div class="vp-grid">
 
       <!-- Card 1: Mastery Tracking Engine -->
@@ -2121,53 +2156,6 @@ code,.mono{ font-family:var(--font-mono); font-size:0.8125rem; }
             <span id="vp-katex-legend-2"></span>
             <span id="vp-katex-legend-3"></span>
           </div>
-        </div>
-      </div>
-
-      <!-- Card 2: Teacher Command Center -->
-      <div class="vp-card vp-c4" id="what-to-reteach">
-        <div>
-          <div class="vp-head">
-            <span class="vp-icon" aria-hidden="true"><i data-lucide="brain-circuit"></i></span>
-            <span class="vp-card-eyebrow">For Instructors</span>
-          </div>
-          <h4 class="h4-serif">Which topic should I reteach before the next quiz?</h4>
-          <p class="vp-body">
-            When students practice in Altera through Canvas, you see a mastery estimate for each topic they practice. A pilot starts with new work students do in Altera. Use your existing grading workflow for homework already submitted to Canvas.
-          </p>
-
-          <div class="vp-inset">
-            <div class="vp-inset-head">
-              <span class="vp-live-dot" aria-hidden="true"></span>
-              <span class="lbl">Illustrative Calculus I mastery estimates</span>
-            </div>
-            <div class="vp-row">
-              <span class="pip hi" aria-hidden="true"></span>
-              <span class="nm">Chain Rule</span>
-              <span class="track" aria-hidden="true"><i class="hi" style="width:82%"></i></span>
-              <span class="pct">82%</span>
-            </div>
-            <div class="vp-row">
-              <span class="pip lo" aria-hidden="true"></span>
-              <span class="nm">Related Rates</span>
-              <span class="track" aria-hidden="true"><i class="lo" style="width:41%"></i></span>
-              <span class="pct">41%</span>
-            </div>
-            <div class="vp-row">
-              <span class="pip mid" aria-hidden="true"></span>
-              <span class="nm">Optimization</span>
-              <span class="track" aria-hidden="true"><i class="mid" style="width:63%"></i></span>
-              <span class="pct">63%</span>
-            </div>
-          </div>
-          <p class="vp-body">
-            Here, related rates looks harder than the chain rule. Check with two questions. Ask students to differentiate V = 4πr³/3 with respect to time as the radius changes. Then describe a ladder sliding down a wall and ask for the equation relating its base and height. If students can differentiate but struggle to write the equation, spend the next class on setting up the problem.
-          </p>
-          <p class="vp-body">
-            In an early Johns Hopkins Honors Analysis demo with about 20 students, the instructor reported that Altera helped identify difficult topics. For a larger course, a pilot can compare those estimates with your own quiz results, question by question.
-            <a href="/public/documents/altera-labs-recommendation-letter.pdf">Read the instructor’s letter</a>.
-          </p>
-          <p class="vp-body"><a href="mailto:akira@altera-labs.com?subject=Canvas%20course%20pilot%20inquiry&amp;body=Course%20and%20institution%3A%20%0AWhat%20would%20you%20like%20to%20learn%20in%20a%20pilot%3F%20%0AHow%20did%20you%20first%20hear%20about%20Altera%3F%20If%20an%20AI%20assistant%2C%20which%20one%3F%20A%20link%20is%20optional.%0A">Ask about a Canvas pilot for your course</a></p>
         </div>
       </div>
 
